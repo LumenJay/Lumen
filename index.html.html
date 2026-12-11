@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumen — New Tab</title>
+<style>
+:root{--night:#07132d;--tile:#142441;--tile-border:#2b3d5e;--pink:#ffb6c8;--white:#f4f4ff;--muted:#8b97b2}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--white)}
+body{min-height:100vh;overflow-x:hidden;background:#07132b}
+.sky{position:fixed;inset:0;z-index:-5;overflow:hidden;background:linear-gradient(180deg,#071126 0%,#0a1733 64%,#102344 100%)}
+.sky:before,.sky:after{content:"";position:absolute;inset:-15%;background:
+ radial-gradient(ellipse at 30% 20%,#22345a33,transparent 35%),
+ radial-gradient(ellipse at 75% 65%,#28456b22,transparent 36%);animation:skyDrift 30s ease-in-out infinite alternate}
+.sky:after{animation-duration:43s;animation-direction:alternate-reverse;opacity:.7}
+@keyframes skyDrift{to{transform:translate3%,-2%) scale(1.12)}}
+.stars{position:absolute;inset:0;background-image:
+ radial-gradient(1px 1px at 7% 16%,#fff 98%,transparent),radial-gradient(1px 1px at 18% 34%,#b8d5ff 98%,transparent),
+ radial-gradient(2px 2px at 28% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 39% 40%,#dce8ff 98%,transparent),
+ radial-gradient(1px 1px at 53% 19%,#fff 98%,transparent),radial-gradient(2px 2px at 66% 29%,#d4e5ff 98%,transparent),
+ radial-gradient(1px 1px at 78% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 90% 37%,#d4e5ff 98%,transparent),
+ radial-gradient(1px 1px at 12% 67%,#fff 98%,transparent),radial-gradient(2px 2px at 31% 75%,#d4e5ff 98%,transparent),
+ radial-gradient(1px 1px at 48% 61%,#fff 98%,transparent),radial-gradient(1px 1px at 72% 76%,#d4e5ff 98%,transparent),
+ radial-gradient(1px 1px at 94% 68%,#fff 98%,transparent);
+ background-size:420px 310px;opacity:.75;animation:starSlide 70s linear infinite}
+@keyframes starSlide{to{background-position:420px 310px}}
+.moon{position:absolute;right:10.7%;top:22%;width:145px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 30%,#f2f4ff,#c4cde3 48%,#8998b9 74%,#596987 100%);box-shadow:0 0 28px #cbd8ff55,inset -10px -8px 22px #52617d66;animation:moonFloat 8s ease-in-out infinite}
+.moon:before{content:"";position:absolute;inset:12%;border-radius:50%;background:
+ radial-gradient(ellipse at 35% 34%,#8e9bb6aa 0 13%,transparent 14%),
+ radial-gradient(ellipse at 62% 39%,#8996b2aa 0 11%,transparent 12%),
+ radial-gradient(ellipse at 27% 65%,#8996b2aa 0 12%,transparent 13%),
+ radial-gradient(ellipse at 70% 70%,#a0abc0aa 0 8%,transparent 9%),
+ radial-gradient(ellipse at 52% 57%,#8996b2aa 0 17%,transparent 18%)}
+@keyframes moonFloat{50%{transform:translateY(-9px)}}
+.shooting{position:absolute;top:15%;left:26%;font-size:58px;opacity:.55;transform:rotate(-8deg);animation:float 10s ease-in-out infinite}
+@keyframes float{50%{transform:translate(18px,9px) rotate(2deg)}}
+.cursorlight{position:fixed;inset:0;pointer-events:none;background:radial-gradient(350px circle at var(--mx,50%) var(--my,45%),#a9c5ff18,transparent 70%);z-index:-1}
+.page{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 20px 90px}
+.hero{text-align:center;margin-top:0;position:relative;z-index:1}
+h1{font-family:"Bodoni 72",Didot,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:clamp(62px,8vw,82px);letter-spacing:1px;line-height:1;margin:0;color:#ffb8ca;text-shadow:0 0 10px #ff8da977,0 0 28px #f57b9b55}
+.tagline{font-family:Georgia,serif;font-style:italic;font-size:16px;margin-top:14px;color:#d8d9eb}
+.description{font-size:12px;line-height:1.6;color:#7e8ba8;margin:10px 0 0}
+.search{margin-top:36px;width:min(480px,90vw);height:52px;border:1px solid #2c4163;border-radius:14px;background:#14223ee8;display:flex;align-items:center;gap:11px;padding:0 16px;box-shadow:0 10px 28px #0002;transition:.2s}
+.search:focus-within{border-color:#879bc5;box-shadow:0 0 0 3px #9db9ef18}
+.search span{font-size:18px;color:#8494b5}.search input{width:100%;border:0;outline:0;background:transparent;color:white;font-size:14px}.search input::placeholder{color:#7f8ba4}
+.shortcuts{display:grid;grid-template-columns:repeat(6,64px);gap:15px 17px;margin-top:16px}
+.shortcut{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#e3e8f4;font-size:11px;line-height:1.25;text-align:center}
+.iconbox{width:64px;height:64px;border:1px solid #2d4264;border-radius:15px;background:linear-gradient(145deg,#172946ed,#13223ded);display:grid;place-items:center;box-shadow:0 6px 18px #0002;transition:transform .2s,border-color .2s,box-shadow .2s}
+.shortcut:hover .iconbox{transform:translateY(-4px);border-color:#a6bce8;box-shadow:0 8px 22px #789bd833}
+.appicon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;font-size:22px;font-weight:900;color:white;text-shadow:0 1px 2px #0005}
+.youtube{background:#ff0033;font-size:19px}.tiktok{background:#050509;color:#fff}.geforce{background:#76b900;font-size:20px}.roblox{background:#3566ef;font-size:23px}.geometry{background:#f1b72b;color:#163d75}.kick{background:#111;color:#58e63c}.twitch{background:#9146ff}.snap{background:#fff;color:#111}.instagram{background:linear-gradient(35deg,#ffd34f,#fa286f,#803bdb)}.discord{background:#5865f2}.music{background:#101522;font-size:27px}
+.label{max-width:78px;min-height:26px}
+.bottom-snow{position:fixed;bottom:53px;left:0;right:0;height:16px;z-index:0;background:#d8e4f4;clip-path:polygon(0 62%,4% 42%,8% 67%,12% 38%,16% 67%,21% 34%,25% 62%,30% 40%,35% 68%,40% 35%,46% 65%,51% 40%,57% 67%,63% 37%,69% 65%,75% 34%,81% 64%,87% 38%,93% 68%,97% 40%,100% 62%,100% 100%,0 100%);filter:drop-shadow(0 -2px 5px #cbdfff55)}
+.ground{position:fixed;bottom:0;left:0;right:0;height:58px;background:linear-gradient(#0b1830,#071126);border-top:1px solid #8193b355;z-index:-1}
+.decoration{position:fixed;bottom:55px;font-size:54px;z-index:1;filter:drop-shadow(0 4px 5px #0006);animation:decorBob 5s ease-in-out infinite}
+.tree{left:4.5%}.gift{left:11.5%;font-size:36px;animation-delay:-1s}.snowman{right:3%;font-size:45px;animation-delay:-2s}
+@keyframes decorBob{50%{transform:translateY(-4px)}}
+.footer{position:fixed;bottom:0;left:0;right:0;height:53px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#76829b;font-size:10px;background:#071126d9;backdrop-filter:blur(8px);border-top:1px solid #ffffff0d}
+.footer-links{display:flex;gap:22px}.footer a{color:#9ba7c0;text-decoration:none}.footer a:hover{color:white}
+@media(max-width:700px){.moon{width:82px;right:5%;top:18%}.hero{margin-top:18px}.description{max-width:330px}.shortcuts{grid-template-columns:repeat(4,64px);gap:14px 13px}.search{margin-top:28px}.page{padding-top:20px}.tree{left:1%;font-size:39px}.gift{left:12%;font-size:28px}.snowman{right:1%;font-size:35px}.footer{padding:0 12px}.footer-links{gap:12px}}
+@media(max-width:360px){.shortcuts{grid-template-columns:repeat(3,64px)}}
+</style>
+</head>
+<body>
+<div class="sky"><div class="stars"></div></div><div class="cursorlight" id="cursorlight"></div>
+<div class="moon"></div><div class="shooting">🪐</div>
+<main class="page">
+ <header class="hero">
+  <h1>Lumen</h1>
+  <div class="tagline">your space on the web</div>
+  <p class="description">A little corner of the internet for everything you love.</p>
+ </header>
+ <form class="search" id="searchForm"><span>⌕</span><input id="query" placeholder="Search or enter URL" autocomplete="off" aria-label="Search or enter URL"></form>
+ <nav class="shortcuts" aria-label="Favorite websites">
+  <a class="shortcut" href="https://youtube.com" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon youtube">▶</span></span><span class="label">YouTube</span></a>
+  <a class="shortcut" href="https://tiktok.com" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon tiktok">♪</span></span><span class="label">TikTok</span></a>
+  <a class="shortcut" href="https://www.nvidia.com/geforce-now/" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon geforce">◉</span></span><span class="label">GeForce Now</span></a>
+  <a class="shortcut" href="https://www.roblox.com" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon roblox">◩</span></span><span class="label">Roblox<br>[opmBlox]</span></a>
+  <a class="shortcut" href="https://www.roblox.com" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon roblox">◩</span></span><span class="label">Roblox<br>[BACKUP]</span></a>
+  <a class="shortcut" href="https://www.coolmathgames.com/0-geometry-dash" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon geometry">◆</span></span><span class="label">Geometry<br>Dash</span></a>
+  <a class="shortcut" href="https://kick.com" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon kick">K</span></span><span class="label">Kick</span></a>
+  <a class="shortcut" href="https://twitch.tv" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon twitch">▣</span></span><span class="label">Twitch</span></a>
+  <a class="shortcut" href="https://snapchat.com" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon snap">♧</span></span><span class="label">Snapchat</span></a>
+  <a class="shortcut" href="https://instagram.com" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon instagram">◎</span></span><span class="label">Instagram</span></a>
+  <a class="shortcut" href="https://discord.com/app" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon discord">●</span></span><span class="label">Discord</span></a>
+  <a class="shortcut" href="https://open.spotify.com" target="_blank" rel="noopener"><span class="iconbox"><span class="appicon music">♫</span></span><span class="label">Music</span></a>
+ </nav>
+</main>
+<div class="decoration tree">🎄</div><div class="decoration gift">🎁</div><div class="decoration snowman">☃️</div>
+<div class="bottom-snow"></div><div class="ground"></div>
+<footer class="footer"><span>© Lumen · your personal start page</span><div class="footer-links"><a href="https://google.com">Search</a><a href="https://discord.com">Community</a></div></footer>
+<script>
+document.getElementById('searchForm').addEventListener('submit',e=>{
+ e.preventDefault();const q=document.getElementById('query').value.trim();if(!q)return;
+ const destination=/^https?:\/\//i.test(q)?q:/^[\w-]+\.[a-z]{2,}([/:?#].*)?$/i.test(q)?'https://'+q:'https://www.google.com/search?q='+encodeURIComponent(q);
+ window.open(destination,'_blank','noopener');
+});
+function cursorMove(e){document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')}
+window.addEventListener('pointermove',cursorMove,{passive:true});
+</script>
+</body>
+</html>
